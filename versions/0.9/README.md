@@ -1,6 +1,16 @@
-# Ktav 0.9 — draft diagnostics corpus
+# Ktav 0.9 — draft diagnostic specification addendum
 
-This directory prepares version 0.9.0; it is **not a published release**. The stable and latest published version remains 0.8.1. Version 0.8 sources, fixtures and metadata remain unchanged.
+This document — `versions/0.9/README.md` — is the normative, unpublished diagnostic addendum for version 0.9, incorporated by reference into the draft contract below. This directory prepares version 0.9.0; it is **not a published release**. The stable and latest published version remains 0.8.1, with no release date for 0.9. Version 0.8 sources, fixtures and metadata remain unchanged.
+
+**Draft contract.** The normative draft contract for 0.9 is the unchanged published [0.8.1 specification](../0.8/spec.md) — with 0.8.1 syntax, semantics, value-inference and canonical output all unchanged — combined with this draft diagnostic addendum (this document) by reference. The [conformance corpus inventory](tests/manifest.json) declares 412 fixtures; that count is manifest-declared and is not locally verified in this draft. 0.9 remains unpublished and draft, with no release date.
+
+## Corpus resolution for 0.9 conformance claims
+
+For a Ktav 0.9 conformance claim, the requirements of published 0.8.1 sections 8.1 ([Parser-conforming](../0.8/spec.md#81-parser-conforming)), 8.2 ([Writer-conforming](../0.8/spec.md#82-writer-conforming)), 8.3 (Round-trip property), 8.4 (Claims) and 8.5 ([Conformance Runner Contract](../0.8/spec.md#85-conformance-runner-contract)) remain applicable unchanged. Every corpus path or reference under `versions/0.8/tests/` that those sections make — including the manifest and the boundary inventory — resolves, for a 0.9 claim, to the corresponding path under `versions/0.9/tests/`. This substitution applies **only** to 0.9 conformance claims; it does not alter 0.8.1 conformance in any way, and 0.8.1 claims continue to use `versions/0.8/tests/` as published.
+
+Resolution of the manifest's normative reference: the `spec.md Sec 8.5` reference in [tests/manifest.json](tests/manifest.json) is read as the published 0.8.1 specification's §8.5 at [`../0.8/spec.md#85-conformance-runner-contract`](../0.8/spec.md#85-conformance-runner-contract), supplemented for 0.9 by the runner requirements of this addendum stated at its local [Fixture schema](#fixture-schema) section. This reading does not alter the published 0.8.1 specification or its §8.5 in any way.
+
+The corpus inventory, count and layout validation of `versions/0.9/tests/` is intended to be performed by the CI command `python scripts/validate_corpus.py versions/0.9/tests --require-unrepresentable --require-boundary --require-manifest` in `.github/workflows/corpus-validate.yml`. This draft does not claim that any such run has occurred.
 
 ## Migration from 0.8.1
 
@@ -13,7 +23,9 @@ What 0.9 changes is the precision of diagnostic obligations and the test corpus 
 
 ## Source locations
 
-Source parse errors carry a 1-based line and a half-open byte span in the original input. This requirement is inherited from the 0.8.1 language spec and is not new in 0.9.
+Source parse errors carry a 1-based line and a half-open byte span in the original input. This requirement is inherited from the 0.8.1 language spec and is not new in 0.9: the general requirement that source-content parse errors carry a 1-based source line number and a half-open byte-offset span is stated in [section 6, "Errors",](../0.8/spec.md#6-errors) of the 0.8.1 specification, and the raw-UTF-8 line-coordinate requirement for `InvalidUtf8` (validation before grammar processing, coordinates over raw bytes) is stated in [section 6.15, "Invalid UTF-8",](../0.8/spec.md#615-invalid-utf-8) of the same specification.
+
+The source-coordinate rules above apply to every diagnostic surface, and the draft Rust accessor/envelope contract described in ["Rust reference implementation and C ABI test surfaces"](#rust-reference-implementation-and-c-abi-test-surfaces-contract-not-a-cross-language-api-requirement) below MUST agree with them. That agreement is a **draft reference-implementation claim of this unpublished 0.9 draft, not a CI-verified fact**; the Rust section itself carries the same caveat.
 
 New or tightened in 0.9:
 
@@ -34,7 +46,7 @@ The 0.9 manifest covers **412 fixtures** in total, broken down as:
 | `strict-lossy` | 13 | 13 |
 | **Total** | **340** | **412** |
 
-The delta is 72 new `invalid` diagnostic fixtures (all under `invalid/diagnostics09/`). Existing 0.8 fixtures are preserved unchanged; fixtures are not enumerated here.
+The delta is 72 new `invalid` diagnostic fixtures (all under `invalid/diagnostics09/`). The 412-fixture total is declared by [tests/manifest.json](tests/manifest.json) and is not locally verified in this draft. The raw-byte coordinate obligations above (offsets over raw input bytes, terminators never normalized) apply to every diagnostic location. Existing 0.8 fixtures are preserved unchanged; fixtures are not enumerated here.
 
 ## Fixture schema
 
@@ -52,7 +64,7 @@ The existing `invalid/<name>.ktav` / `<name>.json` pair remains. An oracle may a
 
 Runner obligations (distinct from the language-level diagnostic obligations above):
 
-Inherited corpus-runner requirements — already required by 0.8 `sec-8.5` and carried into 0.9 unchanged:
+Inherited corpus-runner requirements — already required by [0.8.1 section 8.5, "Conformance Runner Contract",](../0.8/spec.md#85-conformance-runner-contract) and carried into 0.9 unchanged:
 
 - A runner must pass every `raw_bytes` fixture through to implementations unmodified (no lossy decoding).
 - A runner must reject a manifest whose `schema_version` names a schema newer than the schema it implements, rather than guess.
