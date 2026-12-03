@@ -1,14 +1,40 @@
 # Ktav 0.9 — draft diagnostics corpus
 
-This directory prepares version 0.9.0; it is not a published release. The language and existing fixture categories inherit version 0.8. New diagnostic fixtures live only in this version. Version 0.8 remains unchanged.
+This directory prepares version 0.9.0; it is **not a published release**. The stable and latest published version remains 0.8.1. Version 0.8 sources, fixtures and metadata remain unchanged.
+
+## Migration from 0.8.1
+
+Version 0.9 is a documentation- and diagnostics-corpus delta over 0.8.1. It adds **no language grammar rules and no semantic rules**. All value-inference and canonical-output behavior is inherited unchanged from 0.8.1; as the 0.8.1 release note already states, that version introduced no new value-inference or canonical-output rules, and 0.9 introduces none either.
+
+What 0.9 changes is the precision of diagnostic obligations and the test corpus that exercises them:
+
+1. **Strengthened diagnostic obligations** — see "Source locations" below. The core coordinate requirements (1-based line, half-open byte span, `InvalidUtf8` checked before grammar processing with line and span data) are **inherited from 0.8.1**; 0.9 tightens and completes them.
+2. **A larger corpus with machine-checkable location oracles** — see "Fixture schema" below.
 
 ## Source locations
 
-Source parse errors carry a 1-based line and a half-open byte span in the original input. BOM bytes and LF, lone CR and CRLF terminators are never removed or normalized before calculating offsets. CRLF counts as one terminator. A position inside a terminator belongs to the line that terminator closes.
+Source parse errors carry a 1-based line and a half-open byte span in the original input. This requirement is inherited from the 0.8.1 language spec and is not new in 0.9.
 
-For `UnclosedCompound`, the diagnostic anchors the innermost unclosed opener: the line is the opener's line and the span runs from the opener to EOF. For multiline values, the opener starts at `(`, not at the pair's key.
+New or tightened in 0.9:
 
-For `InvalidUtf8`, validation precedes grammar processing. The span starts at the first invalid sequence, covers at least one original byte and stays within the input. Implementations may cover different widths of the malformed subsequence. Raw-byte fixtures must never pass through lossy decoding. I/O failures and writer rejections do not receive invented source locations.
+- Offsets refer to **raw input bytes**: BOM bytes and LF, lone CR and CRLF terminators are never removed or normalized before calculating offsets. CRLF counts as one terminator. A position inside a terminator belongs to the line that terminator closes.
+- For `UnclosedCompound`, the diagnostic anchors the innermost unclosed opener: the line is the opener's line and the span runs from the opener to EOF. For multiline values, the opener starts at `(`, not at the pair's key.
+- For `InvalidUtf8`, validation precedes grammar processing (inherited from 0.8.1 §6.15). New in 0.9: `start` MUST point at the first invalid sequence; the span MUST cover at least one original byte and stay within the input. The exact width is not fixed — implementations may cover different widths of the malformed subsequence. This sharpens the 0.8.1 recommendation (SHOULD, anchor at the first bad byte) into a MUST for the start only; no exact span width is newly mandated. I/O failures and writer rejections do not receive invented source locations.
+
+## Corpus status
+
+The 0.9 manifest covers **412 fixtures** in total, broken down as:
+
+| Category | 0.8 | 0.9 |
+| --- | --- | --- |
+| `valid` | 228 | 228 |
+| `invalid` | 90 | 162 |
+| `unrepresentable` | 5 | 5 |
+| `parseable-unrepresentable` | 4 | 4 |
+| `strict-lossy` | 13 | 13 |
+| **Total** | **340** | **412** |
+
+The delta is 72 new `invalid` diagnostic fixtures (all under `invalid/diagnostics09/`). Existing 0.8 fixtures are preserved unchanged; fixtures are not enumerated here.
 
 ## Fixture schema
 
@@ -22,8 +48,35 @@ The existing `invalid/<name>.ktav` / `<name>.json` pair remains. An oracle may a
 {"line": 3, "start": 33, "minimum_end": 34}
 ```
 
-`line` is positive; the remaining values are nonnegative byte offsets. `end` requires an exact endpoint; `minimum_end` requires a covering endpoint at least that large and no larger than the input. The two endpoint fields are mutually exclusive. A runner must check every declared location, not merely the error category. All fixtures under `invalid/diagnostics09/` require this location oracle.
+`line` is positive; the remaining values are nonnegative byte offsets. `end` requires an exact endpoint; `minimum_end` requires a covering endpoint at least that large and no larger than the input. The two endpoint fields are mutually exclusive.
 
-The manifest counts every new fixture and flags malformed UTF-8 inputs as `raw_bytes`. The Rust owned parser, strict parser, thin event parser and formatter exercise valid-UTF-8 fixtures; `from_file` exercises malformed byte inputs. Direct error accessors and public envelope conversion must agree. Native C ABI source operations use the same location contract.
+Runner obligations (distinct from the language-level diagnostic obligations above):
 
-The human-readable message is not a cross-language coordinate oracle. The existing ten-field error-envelope schema is unchanged; this migration makes its source coordinates complete and consistent with the direct Rust API.
+Inherited corpus-runner requirements — already required by 0.8 `sec-8.5` and carried into 0.9 unchanged:
+
+- A runner must pass every `raw_bytes` fixture through to implementations unmodified (no lossy decoding).
+- A runner must reject a manifest whose `schema_version` names a schema newer than the schema it implements, rather than guess.
+- A runner must validate the closed set of fixture categories and that each declared category count is exact.
+
+New in 0.9 — location-oracle requirements; these extend the inherited manifest/count/raw-byte handling and do not replace it:
+
+- A runner must check every declared location, not merely the error category.
+- All fixtures under `invalid/diagnostics09/` require a location oracle.
+
+## Rust reference implementation and C ABI test surfaces (contract, not a cross-language API requirement)
+
+These obligations bind the Rust reference implementation and its native C ABI only. They are **not API requirements for implementations in other languages**, which may offer different APIs. These are draft claims in this unpublished 0.9 draft and are not asserted as verified by CI; none of the surface names below is an API name or requirement of the Ktav language itself.
+
+The Rust reference implementation MUST exercise its test surfaces over the corpus as follows: the owned parser, the strict parser, the thin event parser and the formatter cover valid-UTF-8 fixtures; the file-oriented entry point (`from_file`) covers malformed byte inputs. The manifest counts every new fixture and flags malformed UTF-8 inputs as `raw_bytes`.
+
+Direct error accessors and public envelope conversion in the Rust reference implementation MUST agree: for every diagnostic, the accessor-reported line and span MUST equal the source coordinates of the converted envelope.
+
+The existing ten-field error-envelope schema MUST remain unchanged in 0.9. This migration makes its source coordinates complete and consistent with the direct Rust API; no envelope field is added, removed or renamed.
+
+Native C ABI source operations in the reference implementation MUST follow the same location contract as the language-level coordinate requirements above.
+
+The language-level coordinate contract above is normative. The human-readable message is not a cross-language coordinate oracle and is not normative.
+
+## Publication status
+
+Version 0.9 is draft and not published. `versions.ktav` continues to list 0.8.1 as the stable and latest version. No release metadata or generated spec outputs are produced in this directory.
