@@ -1,0 +1,42 @@
+[
+  [
+    "cfg: {a: foo\\\\tbar, b: foo\\tbar}",
+    "\\t",
+    1
+  ],
+  [
+    "cfg: {a.\"bad\\q\": 1}",
+    "\\q",
+    0
+  ],
+  [
+    "a.\"bad\\q\": 1",
+    "\\q",
+    0
+  ],
+  [
+    "cfg: {a: foo\\tbar}",
+    "\\t",
+    0
+  ],
+  [
+    "{outer: [{a: prefix\\q, b: prefix\\q}]}",
+    "\\q",
+    0
+  ],
+  [
+    "🎉: {a: café\\q}",
+    "\\q",
+    0
+  ],
+  [
+    "\ufeffcfg: {a: café\\q}",
+    "\\q",
+    0
+  ],
+  [
+    "anchor: ok\r\ncfg: {a: foo\\q}\r\n",
+    "\\q",
+    0
+  ]
+]

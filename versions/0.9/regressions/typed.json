@@ -1,0 +1,15 @@
+{
+  "batch": "points: [[1, 2], [3, 4]]\nempty: []\ntail: true",
+  "wrong_pair_size": [
+    "[1]",
+    "[1, 2, 3]"
+  ],
+  "maps": "[{a: 1}, {b: 2}, true]",
+  "extra_entries": [
+    "a: 1\nb: 2",
+    "{a: 1, b: 2}"
+  ],
+  "nested": "[{}, {Data: {a: [1], b: {x: 2}}}, true]",
+  "bad_tuple": "[[ok, true], [bad, false, extra]]",
+  "missing_field": "[{z: ok, a: [one]}, {a: [missing]}]"
+}

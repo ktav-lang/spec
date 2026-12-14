@@ -1,0 +1,10 @@
+[
+  "first((\nsecond",
+  " padded\nz",
+  ":: x",
+  ":start",
+  "\ufeffkey",
+  "## note",
+  "((",
+  "x\n))\ny"
+]
