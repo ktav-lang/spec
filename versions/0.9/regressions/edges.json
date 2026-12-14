@@ -1,0 +1,85 @@
+{
+  "hash_keys": [
+    [
+      "cfg: {##meta: 1, k: old}",
+      "cfg.k",
+      "cfg: {##meta: 1, k: first\\nsecond}"
+    ],
+    [
+      "cfg: {k: old, ##meta.x: 2}",
+      "cfg.k",
+      "cfg: {k: first\\nsecond, ##meta.x: 2}"
+    ],
+    [
+      "cfg: {##meta: old, a: 1}",
+      "cfg.##meta",
+      "cfg: {##meta: first\\nsecond, a: 1}"
+    ],
+    [
+      "cfg: [{##meta: 1, k: old}]",
+      "cfg.0.k",
+      "cfg: [{##meta: 1, k: first\\nsecond}]"
+    ],
+    [
+      "cfg: {##meta:{k: old}}",
+      "cfg.##meta.k",
+      "cfg: {##meta:{k: first\\nsecond}}"
+    ]
+  ],
+  "insert": [
+    [
+      "cfg: {##meta: 1}",
+      "cfg.k",
+      "cfg: {##meta: 1, k: first\\nsecond}"
+    ],
+    [
+      "cfg: [{##meta: 1}]",
+      "cfg.0.k",
+      "cfg: [{##meta: 1, k: first\\nsecond}]"
+    ]
+  ],
+  "text": "first\nsecond",
+  "trivia": [
+    [
+      "a: 1\r## keep\rb: 2",
+      true
+    ],
+    [
+      "a: 1\r\rb: 2",
+      true
+    ],
+    [
+      "a: 1\r\nb: 2\r",
+      false
+    ],
+    [
+      "a: 1\nb: 2\r\n## end",
+      true
+    ],
+    [
+      "a: 1\r\nb: 2\n",
+      false
+    ]
+  ],
+  "wire_errors": [
+    "{\"a\":[{\"x\":1,\"x\":2}]}",
+    "{\"a\":{\"$i\":false}}",
+    "{\"a\":{\"$f\":[]}}",
+    "{\"a\":{\"$i\":\"1.25\"}}",
+    "{\"a\":{\"$f\":null}}"
+  ],
+  "quoted": [
+    [
+      "{\"a,b\": [x\\,y, z], keep: true}",
+      "a,b"
+    ],
+    [
+      "{'a,b': [x\\,y, z], keep: true}",
+      "a,b"
+    ],
+    [
+      "{`a,b`: [x\\,y, z], keep: true}",
+      "a,b"
+    ]
+  ]
+}
