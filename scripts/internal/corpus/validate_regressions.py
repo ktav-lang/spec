@@ -4,6 +4,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[3] / 'versions/0.9/regressions'
 COUNTS = {
+    'wire_order': 4,
     'combined': {'edits': 5, 'reject_loads': 3, 'duplicates': 2, 'leaves': 2, 'writer_errors': 2},
     'layout_wire': {'layout': 14, 'writer_errors': 4},
     'format_edit': {'comments': 5, 'indent': 4, 'bad_escape': 3, 'duplicates': 3},
@@ -46,6 +47,11 @@ if __name__ == '__main__':
             raise ValueError(f'invalid escape location: {source!r}')
     for _, wire in data['transitions']['values']:
         json.loads(wire)
+    for source, wire in data['wire_order']:
+        obj = json.loads(wire)
+        if not source or not isinstance(obj, dict) or len(obj) < 2 or json.dumps(
+                obj, ensure_ascii=False, separators=(',', ':')) != wire:
+            raise ValueError('invalid ordered wire pair')
     combined = data['combined']
     for source, path, value, expected in combined['edits']:
         if 'old' not in source or not path or not value or 'old' in expected or source == expected:

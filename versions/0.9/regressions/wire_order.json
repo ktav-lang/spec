@@ -1,0 +1,18 @@
+[
+  [
+    "z: true\na: false",
+    "{\"z\":true,\"a\":false}"
+  ],
+  [
+    "z: [{y: 2, a: 1}, {b: true, a: false}]\na: null",
+    "{\"z\":[{\"y\":{\"$i\":\"2\"},\"a\":{\"$i\":\"1\"}},{\"b\":true,\"a\":false}],\"a\":null}"
+  ],
+  [
+    "cfg.z: true\nother: false\ncfg.a: null",
+    "{\"cfg\":{\"z\":true,\"a\":null},\"other\":false}"
+  ],
+  [
+    "雪: {z: {y: true, b: false}, a: null}\na: true",
+    "{\"雪\":{\"z\":{\"y\":true,\"b\":false},\"a\":null},\"a\":true}"
+  ]
+]
