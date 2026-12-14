@@ -49,6 +49,9 @@ jobs:
       - name: Validate draft 0.9 diagnostics corpus
         run: python scripts/validate_corpus.py versions/0.9/tests --require-unrepresentable --require-boundary --require-manifest
 
+      - name: Validate supplemental API regressions
+        run: python scripts/internal/corpus/validate_regressions.py
+
       - name: Run validator unit tests
         run: python scripts/internal/corpus/test_validate_corpus.py
 

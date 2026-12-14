@@ -1,0 +1,34 @@
+{
+  "help": [
+    "-h",
+    "--help"
+  ],
+  "errors": [
+    [
+      [
+        "--unknown"
+      ],
+      "unrecognized flag"
+    ],
+    [
+      [
+        "--check",
+        "--stdout"
+      ],
+      "mutually exclusive"
+    ],
+    [
+      [
+        "--stdout",
+        "--check"
+      ],
+      "mutually exclusive"
+    ]
+  ],
+  "malformed": "a: 1\na: 2\n",
+  "invalid_utf8": [
+    255
+  ],
+  "valid": "a: {b: 1}\n",
+  "formatted": "a: {\n    b: 1\n}\n"
+}

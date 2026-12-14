@@ -1,0 +1,132 @@
+{
+  "insert_true": [
+    [
+      "",
+      "\ufeffname",
+      "\"\ufeffname\": true"
+    ],
+    [
+      "",
+      "\ufeff",
+      "\"\ufeff\": true"
+    ],
+    [
+      "\ufeff",
+      "\ufeffname",
+      "\ufeff\n\ufeffname: true"
+    ]
+  ],
+  "raw": [
+    "hello",
+    "true",
+    "42",
+    "雪",
+    ":start",
+    ""
+  ],
+  "colon": [
+    ":",
+    "::",
+    ":start",
+    "::雪",
+    ""
+  ],
+  "markers": [
+    "a:b",
+    "a: b",
+    "a:: b",
+    "x:",
+    ":: a:b"
+  ],
+  "promotion": [
+    [
+      "a: b",
+      ":: a: b"
+    ],
+    [
+      "a:: b",
+      ":: a:: b"
+    ],
+    [
+      ":: a: b",
+      ":: a: b"
+    ],
+    [
+      "http://example",
+      "http://example"
+    ]
+  ],
+  "rename": [
+    "foo.{quote}bar",
+    "雪[{quote}bar",
+    "x{{quote}bar"
+  ],
+  "order": [
+    [
+      "cfg: {a: 1, b: 2}",
+      "cfg",
+      "cfg: {b: 2, a: 1}"
+    ],
+    [
+      "cfg: [{a: 1, b: 2}, ok]",
+      "cfg.0",
+      "cfg: [{b: 2, a: 1}, ok]"
+    ]
+  ],
+  "widths": [
+    [
+      99,
+      false
+    ],
+    [
+      100,
+      false
+    ],
+    [
+      101,
+      true
+    ]
+  ],
+  "compact": [
+    "",
+    " ",
+    "\t",
+    "\u3000"
+  ],
+  "closers": [
+    "\t",
+    "\u000b",
+    "\f",
+    " ",
+    "\u0085",
+    "\u00a0",
+    "\u1680",
+    "\u2000",
+    "\u2001",
+    "\u2002",
+    "\u2003",
+    "\u2004",
+    "\u2005",
+    "\u2006",
+    "\u2007",
+    "\u2008",
+    "\u2009",
+    "\u200a",
+    "\u2028",
+    "\u2029",
+    "\u202f",
+    "\u205f",
+    "\u3000"
+  ],
+  "reopened": [
+    "\ufeffcfg: {a:{k: old}, keep: 1}\n## note\ncfg.extra: {x: old}",
+    "cfg.a.k",
+    "first\nsecond",
+    "\ufeffcfg: {\n    a: {\n        k: ((\nfirst\nsecond\n        ))\n    }\n    keep: 1\n}\n## note\ncfg.extra: {x: old}"
+  ],
+  "multiline": [
+    "{text: first((\\nsecond, raw: ((, items: [key: ((, x\\ny], \"a:b\": \\u0020padded\\nz, end: ok}",
+    "{\"text\":\"first((\\nsecond\",\"raw\":\"((\",\"items\":[\"key: ((\",\"x\\ny\"],\"a:b\":\" padded\\nz\",\"end\":\"ok\"}",
+    "cfg: {\n    text: (\n        first((\n        second\n    )\n    raw:: ((\n    items: [\n        key: ((\n        (\n            x\n            y\n        )\n    ]\n    \"a:b\": ((\n padded\nz\n    ))\n    end: ok\n}\n"
+  ]
+}
