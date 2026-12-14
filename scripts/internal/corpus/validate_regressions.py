@@ -4,6 +4,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[3] / 'versions/0.9/regressions'
 COUNTS = {
+    'edges': {'hash_keys': 5, 'insert': 2, 'text': None, 'trivia': 5,
+              'wire_errors': 5, 'quoted': 3},
     'remove': 24, 'escapes': 8, 'strings': 8,
     'transitions': {'contexts': 10, 'values': 7},
     'edit': {'insert_true': 3, 'raw': 6, 'colon': 5, 'markers': 5, 'promotion': 4,
@@ -44,3 +46,12 @@ if __name__ == '__main__':
     for raw, tagged in data['wire']['leaves']:
         json.loads(raw)
         json.loads(tagged)
+    for group in ('hash_keys', 'insert'):
+        for source, path, expected in data['edges'][group]:
+            if '##' not in source or not path or source == expected:
+                raise ValueError(f'invalid inline edit: {source!r}')
+    for source, has_trivia in data['edges']['trivia']:
+        if not source or not isinstance(has_trivia, bool):
+            raise ValueError(f'invalid trivia case: {source!r}')
+    for raw in data['edges']['wire_errors']:
+        json.loads(raw)

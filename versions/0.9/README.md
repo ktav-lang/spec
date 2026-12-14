@@ -96,3 +96,5 @@ Version 0.9 is draft and not published. `versions.ktav` continues to list 0.8.1 
 ## Supplemental API regressions
 
 [These vectors](regressions/) are not a sixth conformance category. Compare UTF-8 bytes without normalizing BOM or line endings. `remove` rows contain source, path, segments and expected output. `edit` supplies operation parameters, including (source, path, value, output) for `reopened` and (Ktav value, wire JSON, output) for `multiline`. Cross each `transitions` context (prefix, path, suffix) with every old/new pair (Ktav, wire JSON). `escapes` uses zero-based occurrence indices. `wire` keeps raw JSON strings including duplicate keys; depth rows give depth and acceptance for ordinary and tagged leaves respectively. `typed`, `strings` and `cli` are inputs for binding and formatter tests.
+
+`edges` adds exact inline replacements and insertions for `##` keys, physical-line trivia flags, quoted keys and rejected ABI inputs.
