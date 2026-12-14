@@ -4,6 +4,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[3] / 'versions/0.9/regressions'
 COUNTS = {
+    'format_edit': {'comments': 5, 'indent': 4, 'bad_escape': 3, 'duplicates': 3},
     'edges': {'hash_keys': 5, 'insert': 2, 'text': None, 'trivia': 5,
               'wire_errors': 5, 'quoted': 3},
     'remove': 24, 'escapes': 8, 'strings': 8,
@@ -55,3 +56,22 @@ if __name__ == '__main__':
             raise ValueError(f'invalid trivia case: {source!r}')
     for raw in data['edges']['wire_errors']:
         json.loads(raw)
+    cases = data['format_edit']
+    for source, expected in cases['comments']:
+        if not source or not expected.endswith(chr(10)) or chr(13) in expected:
+            raise ValueError('expected canonical line endings')
+    for source, path, expected in cases['indent']:
+        if not path or source == expected or 'k: true' not in expected:
+            raise ValueError('invalid insertion')
+    for source, escape in cases['bad_escape']:
+        if escape != chr(92) + 'q' or source.count(escape) != 1:
+            raise ValueError('invalid escape oracle')
+    for raw in cases['duplicates']:
+        duplicates = []
+        def inspect_pairs(pairs):
+            if len(dict(pairs)) != len(pairs):
+                duplicates.append(pairs)
+            return dict(pairs)
+        json.loads(raw, object_pairs_hook=inspect_pairs)
+        if not duplicates:
+            raise ValueError('expected duplicate JSON keys')
