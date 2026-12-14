@@ -102,3 +102,5 @@ Rust 参考实现中的直接错误访问器与公开 envelope 转换必须一�
 [这些数据](regressions/) 不构成第六类一致性测试。比较 UTF-8 字节时保留 BOM 和换行符。`remove` 行包含源文本、路径、路径段和预期结果。`edit` 提供操作参数：`reopened` 为源文本、路径、值、结果；`multiline` 为 Ktav 值、ABI JSON、结果。对每个 `transitions` 上下文（前缀、路径、后缀）测试所有新旧值组合（Ktav、ABI JSON）。`escapes` 从零开始计数。`wire` 使用原始 JSON 字符串保留重复键；深度行依次给出深度、普通叶和带标签叶是否可接受。`typed`、`strings` 和 `cli` 用于绑定和格式化测试。
 
 `edges` 提供含 `##` 键的行内替换和插入结果、注释与空行标记、引号键和应拒绝的 ABI 输入。
+
+`format_edit` 提供格式化前后的文本、插入路径及精确结果、错误转义序列和含重复键的 ABI 原始 JSON。

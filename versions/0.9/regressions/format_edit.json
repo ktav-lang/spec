@@ -1,0 +1,65 @@
+{
+  "comments": [
+    [
+      "\ufeff## head\ra: 1\r## keep\rb: 2\r## tail",
+      "## head\na: 1\n## keep\nb: 2\n## tail\n"
+    ],
+    [
+      "## head\r\na: 1\r\n## keep\r\nb: 2\r\n## tail",
+      "## head\na: 1\n## keep\nb: 2\n## tail\n"
+    ],
+    [
+      "\ufeff## head\na: 1\n## keep\nb: 2\n## tail",
+      "## head\na: 1\n## keep\nb: 2\n## tail\n"
+    ],
+    [
+      "## head\ra: 1\r## keep\nb: 2\n## tail",
+      "## head\na: 1\n## keep\nb: 2\n## tail\n"
+    ],
+    [
+      "\ufeff## head\na: 1\n## keep\r\nb: 2\r\n## tail",
+      "## head\na: 1\n## keep\nb: 2\n## tail\n"
+    ]
+  ],
+  "indent": [
+    [
+      "\ufeff  cfg: {\n  }",
+      "cfg.k",
+      "\ufeff  cfg: {\n      k: true\n  }"
+    ],
+    [
+      "\ufeff\u3000cfg: {\r\u3000}",
+      "cfg.k",
+      "\ufeff\u3000cfg: {\r\u3000    k: true\r\u3000}"
+    ],
+    [
+      "\t\u3000cfg: {\r\n\t\u3000}",
+      "cfg.k",
+      "\t\u3000cfg: {\r\n\t\u3000    k: true\r\n\t\u3000}"
+    ],
+    [
+      "\u00a0\t cfg: {\n\u00a0\t }",
+      "cfg.k",
+      "\u00a0\t cfg: {\n\u00a0\t     k: true\n\u00a0\t }"
+    ]
+  ],
+  "bad_escape": [
+    [
+      "cfg: {k: \u96ea\\q, v: ok}",
+      "\\q"
+    ],
+    [
+      "\ufeffcfg: [x\\q, ok]",
+      "\\q"
+    ],
+    [
+      "anchor: true\rcfg: {k: [x\\q]}",
+      "\\q"
+    ]
+  ],
+  "duplicates": [
+    "{\"x\":{\"a\":1,\"a\":2}}",
+    "{\"x\":[[{\"z\":false,\"z\":null}]]}",
+    "{\"a\":0,\"b\":[],\"a\":1}"
+  ]
+}
