@@ -1,0 +1,11 @@
+cfg: {
+    a: {
+        k: ((
+first
+second
+        ))
+    }
+    keep: 1
+}
+## note
+cfg.extra: 2

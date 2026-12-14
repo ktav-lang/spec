@@ -1,0 +1,9 @@
+cfg: {
+    a: [
+        {
+            k: old
+        }
+    ]
+    keep: 1
+    extra: 2
+}

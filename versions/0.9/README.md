@@ -2,7 +2,7 @@
 
 This document — `versions/0.9/README.md` — is the normative, unpublished diagnostic addendum for version 0.9, incorporated by reference into the draft contract below. This directory prepares version 0.9.0; it is **not a published release**. The stable and latest published version remains 0.8.1, with no release date for 0.9. Version 0.8 sources, fixtures and metadata remain unchanged.
 
-**Draft contract.** The normative draft contract for 0.9 is the unchanged published [0.8.1 specification](../0.8/spec.md) — with 0.8.1 syntax, semantics, value-inference and canonical output all unchanged — combined with this draft diagnostic addendum (this document) by reference. The [conformance corpus inventory](tests/manifest.json) declares 412 fixtures; that count is manifest-declared and is not locally verified in this draft. 0.9 remains unpublished and draft, with no release date.
+**Draft contract.** The normative draft contract for 0.9 is the unchanged published [0.8.1 specification](../0.8/spec.md) — with 0.8.1 syntax, semantics, value-inference and canonical output all unchanged — combined with this draft diagnostic addendum (this document) by reference. The [conformance corpus inventory](tests/manifest.json) declares 427 fixtures; that count is manifest-declared and is not locally verified in this draft. 0.9 remains unpublished and draft, with no release date.
 
 ## Corpus resolution for 0.9 conformance claims
 
@@ -35,18 +35,18 @@ New or tightened in 0.9:
 
 ## Corpus status
 
-The 0.9 manifest covers **412 fixtures** in total, broken down as:
+The 0.9 manifest covers **427 fixtures** in total, broken down as:
 
 | Category | 0.8 | 0.9 |
 | --- | --- | --- |
-| `valid` | 228 | 228 |
-| `invalid` | 90 | 162 |
+| `valid` | 228 | 240 |
+| `invalid` | 90 | 165 |
 | `unrepresentable` | 5 | 5 |
 | `parseable-unrepresentable` | 4 | 4 |
 | `strict-lossy` | 13 | 13 |
-| **Total** | **340** | **412** |
+| **Total** | **340** | **427** |
 
-The delta is 72 new `invalid` diagnostic fixtures (all under `invalid/diagnostics09/`). The 412-fixture total is declared by [tests/manifest.json](tests/manifest.json) and is not locally verified in this draft. The raw-byte coordinate obligations above (offsets over raw input bytes, terminators never normalized) apply to every diagnostic location. Existing 0.8 fixtures are preserved unchanged; fixtures are not enumerated here.
+The delta is 75 new `invalid` diagnostic fixtures under `invalid/diagnostics09/` and 12 `valid` regression fixtures under `valid/regressions09/`. The 427-fixture total is declared by [tests/manifest.json](tests/manifest.json) and is not locally verified in this draft. The raw-byte coordinate obligations above (offsets over raw input bytes, terminators never normalized) apply to every diagnostic location. Existing 0.8 fixtures are preserved unchanged; fixtures are not enumerated here.
 
 ## Fixture schema
 

@@ -1,0 +1,7 @@
+cfg: {
+    text: ((
+first((
+second
+    ))
+    raw:: ((
+}

@@ -6,7 +6,7 @@
 
 本目录用于准备 0.9.0，**并非已发布版本**。稳定版与最新发布版仍为 0.8.1。0.8 的源文件、用例和元数据保持不变。
 
-**草案契约。** 0.9 的规范性草案契约是原样保留的已发布 [0.8.1 规范](../0.8/spec.zh.md)（0.8.1 的语法、语义、value-inference 与 canonical-output 行为均不变）加上本诊断附录（以引用方式纳入）；规范性以英文附录文件 [`README.md`](README.md) 为准。[一致性语料清单](tests/manifest.json) 声明共 412 个用例；该数量以 manifest 为准，本草案中未做本地验证。0.9 保持草案状态，未发布，无发布日期。
+**草案契约。** 0.9 的规范性草案契约是原样保留的已发布 [0.8.1 规范](../0.8/spec.zh.md)（0.8.1 的语法、语义、value-inference 与 canonical-output 行为均不变）加上本诊断附录（以引用方式纳入）；规范性以英文附录文件 [`README.md`](README.md) 为准。[一致性语料清单](tests/manifest.json) 声明共 427 个用例；该数量以 manifest 为准，本草案中未做本地验证。0.9 保持草案状态，未发布，无发布日期。
 
 ## 0.9 一致性声明的语料解析
 
@@ -39,18 +39,18 @@ manifest 规范性引用的解析方式：[tests/manifest.json](tests/manifest.j
 
 ## 语料状态
 
-0.9 manifest 共覆盖 **412 个用例**，分类如下：
+0.9 manifest 共覆盖 **427 个用例**，分类如下：
 
 | 分类 | 0.8 | 0.9 |
 | --- | --- | --- |
-| `valid` | 228 | 228 |
-| `invalid` | 90 | 162 |
+| `valid` | 228 | 240 |
+| `invalid` | 90 | 165 |
 | `unrepresentable` | 5 | 5 |
 | `parseable-unrepresentable` | 4 | 4 |
 | `strict-lossy` | 13 | 13 |
-| **合计** | **340** | **412** |
+| **合计** | **340** | **427** |
 
-增量为 72 个新增 `invalid` 诊断用例（全部位于 `invalid/diagnostics09/`）。412 个用例的总数由 [tests/manifest.json](tests/manifest.json) 声明，本草案中未做本地验证。上述原始字节坐标义务（偏移基于原始输入字节，换行符不作规范化）适用于每一处诊断位置。现有 0.8 用例原样保留；本文不逐一列举用例。
+增量为 `invalid/diagnostics09/` 下的 75 个新增 `invalid` 诊断用例和 `valid/regressions09/` 下的 12 个 `valid` 回归用例。427 个用例的总数由 [tests/manifest.json](tests/manifest.json) 声明，本草案中未做本地验证。上述原始字节坐标义务（偏移基于原始输入字节，换行符不作规范化）适用于每一处诊断位置。现有 0.8 用例原样保留；本文不逐一列举用例。
 
 ## 用例格式
 

@@ -1,0 +1,9 @@
+{
+    "expected_error": "BadEscapeSequence",
+    "note": "The span covers the two invalid escape bytes after a multibyte scalar.",
+    "expected_location": {
+        "line": 2,
+        "start": 23,
+        "end": 25
+    }
+}
