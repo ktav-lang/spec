@@ -1,0 +1,72 @@
+{
+  "edits": [
+    [
+      "cfg: {a: {k: old}, b: [1, 2]}",
+      "cfg.a.k",
+      "[a,b,c]雪雪雪雪雪雪雪雪雪雪雪雪雪雪雪雪雪雪雪雪雪雪雪雪雪",
+      "cfg: {\n    a: {\n        k:: [a,b,c]雪雪雪雪雪雪雪雪雪雪雪雪雪雪雪雪雪雪雪雪雪雪雪雪雪\n    }\n    b: [1, 2]\n}"
+    ],
+    [
+      "cfg: {x:: true, k: old}",
+      "cfg.k",
+      "[a,b,c]雪雪雪雪雪雪雪雪雪雪雪雪雪雪雪雪雪雪雪雪雪雪雪雪雪",
+      "cfg: {\n    x:: true\n    k:: [a,b,c]雪雪雪雪雪雪雪雪雪雪雪雪雪雪雪雪雪雪雪雪雪雪雪雪雪\n}"
+    ],
+    [
+      "cfg: {a: {##meta: 1, k: old}, b: [1]}",
+      "cfg.a.k",
+      "a\nb",
+      "cfg: {a: {##meta: 1, k: a\\nb}, b: [1]}"
+    ],
+    [
+      "﻿ cfg: {k: old}\r\nx: 1\r",
+      "cfg.k",
+      "[a,b,c]雪雪雪雪雪雪雪雪雪雪雪雪雪雪雪雪雪雪雪雪雪雪雪雪雪",
+      "﻿ cfg: {\r\n     k:: [a,b,c]雪雪雪雪雪雪雪雪雪雪雪雪雪雪雪雪雪雪雪雪雪雪雪雪雪\r\n }\r\nx: 1\r"
+    ],
+    [
+      "cfg: {xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx: old}",
+      "cfg.xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+      "[a,b,c]雪雪雪雪雪雪雪雪雪雪雪雪雪雪雪雪雪雪雪雪雪雪雪雪雪",
+      "cfg: {\n    xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx:: [a,b,c]雪雪雪雪雪雪雪雪雪雪雪雪雪雪雪雪雪雪雪雪雪雪雪雪雪\n}"
+    ]
+  ],
+  "reject_loads": [
+    "cfg: [{$f: 1}]",
+    "cfg: {a: [{$i: 2}]}",
+    "cfg: [{\"$serde_json::private::Number\": 1}]"
+  ],
+  "duplicates": [
+    "{\"a\":[{\"$i\":\"1\",\"$i\":\"2\"}]}",
+    "{\"$f\":\"1.0\",\"x\":true,\"$f\":\"2.0\"}"
+  ],
+  "leaves": [
+    [
+      "-9223372036854775808",
+      "{\"$i\":\"-9223372036854775808\"}"
+    ],
+    [
+      "0.125",
+      "{\"$f\":\"0.125\"}"
+    ]
+  ],
+  "writer_errors": [
+    [
+      "{\"雪.x\":[[{\"y.z\":\"a\\rb\"}]]}",
+      "CRByte",
+      [
+        "雪.x",
+        "y.z"
+      ]
+    ],
+    [
+      "{\"a\":[{\"雪\":[{\"\":false}]}]}",
+      "EmptyKeyName",
+      [
+        "a",
+        "雪",
+        ""
+      ]
+    ]
+  ]
+}
