@@ -1,0 +1,108 @@
+{
+  "layout": [
+    [
+      "cfg: {k: old}",
+      "[a,b,c]xxxxxxxxxxxxxxxxxxxxxxxx",
+      "cfg: {\n    k:: [a,b,c]xxxxxxxxxxxxxxxxxxxxxxxx\n}"
+    ],
+    [
+      "cfg: {k: old}",
+      "[a,b,c]xxxxxxxxxxxxxxxxxxxxxxxxx",
+      "cfg: {\n    k:: [a,b,c]xxxxxxxxxxxxxxxxxxxxxxxxx\n}"
+    ],
+    [
+      "cfg: {k: old}",
+      "[a,b,c]xxxxxxxxxxxxxxxxxxxxxxxxxx",
+      "cfg: {k: \\u005Ba\\,b\\,c\\]xxxxxxxxxxxxxxxxxxxxxxxxxx}"
+    ],
+    [
+      "cfg: {k:: old}",
+      "[a,b,c]xxxxxxxx",
+      "cfg: {\n    k:: [a,b,c]xxxxxxxx\n}"
+    ],
+    [
+      "cfg: {k:: old}",
+      "[a,b,c]xxxxxxxxx",
+      "cfg: {\n    k:: [a,b,c]xxxxxxxxx\n}"
+    ],
+    [
+      "cfg: {k:: old}",
+      "[a,b,c]xxxxxxxxxx",
+      "cfg: {k:: \\[a\\,b\\,c\\]xxxxxxxxxx}"
+    ],
+    [
+      "cfg: {k: old}",
+      "[a,b]",
+      "cfg: {k: \\u005Ba\\,b\\]}"
+    ],
+    [
+      "cfg: {k: old}",
+      "{a,b,c}xxxxxxxxxxxxxxxxxxxxxxxx",
+      "cfg: {\n    k:: {a,b,c}xxxxxxxxxxxxxxxxxxxxxxxx\n}"
+    ],
+    [
+      "cfg: {k: old}",
+      "{a,b,c}xxxxxxxxxxxxxxxxxxxxxxxxx",
+      "cfg: {\n    k:: {a,b,c}xxxxxxxxxxxxxxxxxxxxxxxxx\n}"
+    ],
+    [
+      "cfg: {k: old}",
+      "{a,b,c}xxxxxxxxxxxxxxxxxxxxxxxxxx",
+      "cfg: {k: \\u007Ba\\,b\\,c\\}xxxxxxxxxxxxxxxxxxxxxxxxxx}"
+    ],
+    [
+      "cfg: {k:: old}",
+      "{a,b,c}xxxxxxxx",
+      "cfg: {\n    k:: {a,b,c}xxxxxxxx\n}"
+    ],
+    [
+      "cfg: {k:: old}",
+      "{a,b,c}xxxxxxxxx",
+      "cfg: {\n    k:: {a,b,c}xxxxxxxxx\n}"
+    ],
+    [
+      "cfg: {k:: old}",
+      "{a,b,c}xxxxxxxxxx",
+      "cfg: {k:: \\{a\\,b\\,c\\}xxxxxxxxxx}"
+    ],
+    [
+      "cfg: {k: old}",
+      "{a,b}",
+      "cfg: {k: \\u007Ba\\,b\\}}"
+    ]
+  ],
+  "writer_errors": [
+    [
+      "{\"cfg\":{\"text\":\"a\\rb\"}}",
+      "CRByte",
+      [
+        "cfg",
+        "text"
+      ]
+    ],
+    [
+      "{\"cfg\":{\"\":\"value\"}}",
+      "EmptyKeyName",
+      [
+        "cfg",
+        ""
+      ]
+    ],
+    [
+      "{\"items\":[{\"text\":\"a\\rb\"}]}",
+      "CRByte",
+      [
+        "items",
+        "text"
+      ]
+    ],
+    [
+      "{\"雪.x\":[{\"\":true}]}",
+      "EmptyKeyName",
+      [
+        "雪.x",
+        ""
+      ]
+    ]
+  ]
+}

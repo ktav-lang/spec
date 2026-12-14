@@ -4,6 +4,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[3] / 'versions/0.9/regressions'
 COUNTS = {
+    'layout_wire': {'layout': 14, 'writer_errors': 4},
     'format_edit': {'comments': 5, 'indent': 4, 'bad_escape': 3, 'duplicates': 3},
     'edges': {'hash_keys': 5, 'insert': 2, 'text': None, 'trivia': 5,
               'wire_errors': 5, 'quoted': 3},
@@ -75,3 +76,15 @@ if __name__ == '__main__':
         json.loads(raw, object_pairs_hook=inspect_pairs)
         if not duplicates:
             raise ValueError('expected duplicate JSON keys')
+    for source, value, expected in data['layout_wire']['layout']:
+        if 'old' not in source or value[0] not in '[{' or not expected.startswith('cfg: {'):
+            raise ValueError('invalid layout vector')
+    for raw, reason, path in data['layout_wire']['writer_errors']:
+        node = json.loads(raw)
+        for key in path:
+            while isinstance(node, list):
+                node = node[0]
+            node = node[key]
+        if not ((reason == 'EmptyKeyName' and path[-1] == '') or
+                (reason == 'CRByte' and isinstance(node, str) and chr(13) in node)):
+            raise ValueError('invalid writer rejection')

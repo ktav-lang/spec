@@ -100,3 +100,5 @@ Version 0.9 is draft and not published. `versions.ktav` continues to list 0.8.1 
 `edges` adds exact inline replacements and insertions for `##` keys, physical-line trivia flags, quoted keys and rejected ABI inputs.
 
 `format_edit` pairs source with formatted output, insertion paths with exact results, invalid escapes with their source spelling, and raw ABI JSON with duplicate keys.
+
+`layout_wire` checks the exact result of replacing `cfg.k` with a string near the escape threshold and the reason and key path of ABI writer errors after JSON decoding.
