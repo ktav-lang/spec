@@ -3,10 +3,10 @@
     "schema_version": 1,
     "categories": {
         "valid": {
-            "count": 228
+            "count": 240
         },
         "invalid": {
-            "count": 162
+            "count": 165
         },
         "unrepresentable": {
             "count": 5

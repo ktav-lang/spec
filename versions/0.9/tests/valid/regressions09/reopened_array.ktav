@@ -1,0 +1,2 @@
+cfg: {a:[{k: old}], keep: 1}
+cfg.extra: 2
