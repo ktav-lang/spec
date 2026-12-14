@@ -4,6 +4,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[3] / 'versions/0.9/regressions'
 COUNTS = {
+    'combined': {'edits': 5, 'reject_loads': 3, 'duplicates': 2, 'leaves': 2, 'writer_errors': 2},
     'layout_wire': {'layout': 14, 'writer_errors': 4},
     'format_edit': {'comments': 5, 'indent': 4, 'bad_escape': 3, 'duplicates': 3},
     'edges': {'hash_keys': 5, 'insert': 2, 'text': None, 'trivia': 5,
@@ -45,7 +46,14 @@ if __name__ == '__main__':
             raise ValueError(f'invalid escape location: {source!r}')
     for _, wire in data['transitions']['values']:
         json.loads(wire)
-    for raw, tagged in data['wire']['leaves']:
+    combined = data['combined']
+    for source, path, value, expected in combined['edits']:
+        if 'old' not in source or not path or not value or 'old' in expected or source == expected:
+            raise ValueError('invalid combined edit')
+    for source in combined['reject_loads']:
+        if not any(tag in source for tag in ('$i', '$f', '$serde_json::private::Number')):
+            raise ValueError('expected reserved key')
+    for raw, tagged in data['wire']['leaves'] + combined['leaves']:
         json.loads(raw)
         json.loads(tagged)
     for group in ('hash_keys', 'insert'):
@@ -67,7 +75,7 @@ if __name__ == '__main__':
     for source, escape in cases['bad_escape']:
         if escape != chr(92) + 'q' or source.count(escape) != 1:
             raise ValueError('invalid escape oracle')
-    for raw in cases['duplicates']:
+    for raw in cases['duplicates'] + combined['duplicates']:
         duplicates = []
         def inspect_pairs(pairs):
             if len(dict(pairs)) != len(pairs):
@@ -79,7 +87,7 @@ if __name__ == '__main__':
     for source, value, expected in data['layout_wire']['layout']:
         if 'old' not in source or value[0] not in '[{' or not expected.startswith('cfg: {'):
             raise ValueError('invalid layout vector')
-    for raw, reason, path in data['layout_wire']['writer_errors']:
+    for raw, reason, path in data['layout_wire']['writer_errors'] + combined['writer_errors']:
         node = json.loads(raw)
         for key in path:
             while isinstance(node, list):
