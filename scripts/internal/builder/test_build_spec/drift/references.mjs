@@ -8,6 +8,7 @@ import {
   checkHandwrittenVersionReferences,
   writeSectionInventoryLock,
 } from '../../../../build_spec.mjs';
+import { STABLE } from '../../build_spec/drift.mjs';
 
 import {
   APPENDIX_META_REL,
@@ -37,13 +38,13 @@ export async function checkHandwrittenVersionReferencesRejectsAStaleVersionsKtav
     copyDriftCheckInputs(root);
     const ktav = path.join(root, 'versions.ktav');
     fs.writeFileSync(ktav, fs.readFileSync(ktav, 'utf8')
-      .replace('version: ' + REAL_RELEASE.version, 'version: 0.7.0'));
+      .replace('version: ' + STABLE.version, 'version: 0.7.0'));
     await assert.rejects(
       () => checkHandwrittenVersionReferences(root, REAL_RELEASE, buildRootDocs(root)),
       (e) => e.message.includes('versions.ktav') &&
         e.message.includes('stable') &&
         e.message.includes('"0.7.0"') &&
-        e.message.includes(JSON.stringify(REAL_RELEASE.version)));
+        e.message.includes(JSON.stringify(STABLE.version)));
   } finally {
     fs.rmSync(root, { recursive: true, force: true });
   }
@@ -55,7 +56,7 @@ export async function checkHandwrittenVersionReferencesRejectsStablePointingAtVe
     copyDriftCheckInputs(root);
     const ktav = path.join(root, 'versions.ktav');
     fs.writeFileSync(ktav, fs.readFileSync(ktav, 'utf8')
-      .replace('path: versions/0.8', 'path: versions/0.6'));
+      .replace('path: versions/0.9', 'path: versions/0.6'));
     await assert.rejects(
       () => checkHandwrittenVersionReferences(root, REAL_RELEASE, buildRootDocs(root)),
       (e) => /versions\.ktav: stable\.path is "versions\/0\.6"/u.test(e.message));
@@ -93,7 +94,7 @@ export async function checkHandwrittenVersionReferencesNamesOnlyTheStaleReadme()
     fs.writeFileSync(readmeUnit, fs.readFileSync(readmeUnit, 'utf8')
       .split('\n')
       .map((line) => line.includes('**Current stable:**')
-        ? line.replaceAll(REAL_RELEASE.version, '0.7.0')
+        ? line.replaceAll(STABLE.version, '0.7.0')
         : line)
       .join('\n'));
     await assert.rejects(
@@ -129,12 +130,12 @@ export async function checkHandwrittenVersionReferencesCollectsAllDisagreementsA
     copyDriftCheckInputs(root);
     const ktav = path.join(root, 'versions.ktav');
     fs.writeFileSync(ktav, fs.readFileSync(ktav, 'utf8')
-      .replaceAll('version: ' + REAL_RELEASE.version, 'version: 0.7.0'));
+      .replaceAll('version: ' + STABLE.version, 'version: 0.7.0'));
     const readmeUnit = path.join(root, 'root-docs', 'README', 'full-specification', 'body-1.md');
     fs.writeFileSync(readmeUnit, fs.readFileSync(readmeUnit, 'utf8')
       .split('\n')
       .map((line) => line.includes('**Current stable:**')
-        ? line.replaceAll(REAL_RELEASE.version, '0.7.0')
+        ? line.replaceAll(STABLE.version, '0.7.0')
         : line)
       .join('\n'));
     await assert.rejects(
@@ -183,6 +184,24 @@ export async function checkHandwrittenVersionReferencesRejectsAChangelogStillRea
       () => checkHandwrittenVersionReferences(root, REAL_RELEASE, buildRootDocs(root)),
       (e) => e.message.includes('CHANGELOG.md') &&
         e.message.includes(REAL_RELEASE.released));
+  } finally {
+    fs.rmSync(root, { recursive: true, force: true });
+  }
+}
+
+export async function checkHandwrittenVersionReferencesRejectsAnUndatedStableAddendum() {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'ktav-handwritten-addendum-'));
+  try {
+    copyDriftCheckInputs(root);
+    const unit = path.join(root, 'root-docs', 'CHANGELOG', `v${STABLE.version}`, 'body-1.md');
+    const ktav = path.join(root, 'versions.ktav');
+    fs.writeFileSync(unit, fs.readFileSync(unit, 'utf8')
+      .replace(`## [${STABLE.version}] — ${STABLE.released}`, `## [${STABLE.version}] — unreleased`));
+    fs.writeFileSync(ktav, fs.readFileSync(ktav, 'utf8')
+      .replace(`released: ${STABLE.released}`, 'released: 2020-01-01'));
+    await assert.rejects(
+      () => checkHandwrittenVersionReferences(root, REAL_RELEASE, buildRootDocs(root)),
+      (e) => e.message.includes('CHANGELOG.md') && e.message.includes('stable.released'));
   } finally {
     fs.rmSync(root, { recursive: true, force: true });
   }

@@ -5,14 +5,14 @@
 ## status.
 
 stable: {
-    version: 0.8.1
-    path: versions/0.8
-    released: 2026-10-21
+    version: 0.9.0
+    path: versions/0.9
+    released: 2026-12-22
 }
 
 latest: {
-    version: 0.8.1
-    path: versions/0.8
+    version: 0.9.0
+    path: versions/0.9
     stability: stable
 }
 
@@ -34,5 +34,11 @@ all: [
         path: versions/0.8
         stability: stable
         released: 2026-10-21
+    }
+    {
+        version: 0.9.0
+        path: versions/0.9
+        stability: stable
+        released: 2026-12-22
     }
 ]

@@ -18,6 +18,14 @@
 当前的 `stable` 与 `latest` 指针见仓库 [`README.md`](README.zh.md);
 机器可读索引见 [`versions.ktav`](versions.ktav)。
 
+## [0.9.0] —— 2026-12-22
+
+诊断附录，见 [`versions/0.9/README.zh.md`](versions/0.9/README.zh.md)。语言即保持不变的 0.8.1 规范：未新增语法、类型推断或规范输出规则。
+
+- 源位置：偏移基于原始输入字节，不对 BOM 或换行符作规范化。`UnclosedCompound` 指向最内层未闭合的开启符，span 延伸至 EOF。对于 `InvalidUtf8`，span 起点 MUST 为首个无效序列。
+- 语料库：由 340 增至 427 个 fixtures——新增 75 个 `invalid` 诊断用例和 12 个 `valid` 回归用例。无效用例可带 `expected_location` oracle，runner 必须检查。
+- [`versions/0.9/regressions/`](versions/0.9/regressions/) 下的补充 API 回归向量，不构成第六个一致性类别。
+
 ## [0.8.1] —— 2026-10-21
 
 编辑勘误与回归覆盖。没有引入新的类型推断或规范输出规则。

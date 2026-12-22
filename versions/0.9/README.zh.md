@@ -1,12 +1,12 @@
-# Ktav 0.9 —— 规范诊断附录草案
+# Ktav 0.9 —— 规范诊断附录
 
-> **Informative translation.** 本翻译仅供参考。本诊断附录草案的规范性
+> **Informative translation.** 本翻译仅供参考。本诊断附录的规范性
 > 版本是同目录下的英文文件 [`README.md`](README.md)。如本中文翻译与
 > 英文原文有冲突，以英文原文为准。
 
-本目录用于准备 0.9.0，**并非已发布版本**。稳定版与最新发布版仍为 0.8.1。0.8 的源文件、用例和元数据保持不变。
+0.9.0 已于 **2026-12-22 发布**，为当前稳定版和最新版。0.8 的源文件、用例和元数据保持不变。
 
-**草案契约。** 0.9 的规范性草案契约是原样保留的已发布 [0.8.1 规范](../0.8/spec.zh.md)（0.8.1 的语法、语义、value-inference 与 canonical-output 行为均不变）加上本诊断附录（以引用方式纳入）；规范性以英文附录文件 [`README.md`](README.md) 为准。[一致性语料清单](tests/manifest.json) 声明共 427 个用例；该数量以 manifest 为准，本草案中未做本地验证。0.9 保持草案状态，未发布，无发布日期。
+**契约。** 0.9 的规范性契约是原样保留的已发布 [0.8.1 规范](../0.8/spec.zh.md)（0.8.1 的语法、语义、value-inference 与 canonical-output 行为均不变）加上本诊断附录（以引用方式纳入）；规范性以英文附录文件 [`README.md`](README.md) 为准。因此本目录没有单独的 `spec.md`。[一致性语料清单](tests/manifest.json) 声明共 427 个用例。
 
 ## 0.9 一致性声明的语料解析
 
@@ -14,7 +14,7 @@
 
 manifest 规范性引用的解析方式：[tests/manifest.json](tests/manifest.json) 中的 `spec.md Sec 8.5` 引用应理解为已发布的 0.8.1 规范的 §8.5，位于 [`../0.8/spec.md#85-conformance-runner-contract`](../0.8/spec.md#85-conformance-runner-contract)，并就 0.9 由本附录在其本地「[用例格式](README.md#fixture-schema)」一节所述的 runner 要求予以补充。此种解读不以任何方式修改已发布的 0.8.1 规范及其 §8.5。
 
-`versions/0.9/tests/` 的语料清单、数量与布局校验预期由 `.github/workflows/corpus-validate.yml` 中的 CI 命令 `python scripts/validate_corpus.py versions/0.9/tests --require-unrepresentable --require-boundary --require-manifest` 执行。本草案不声称该命令已运行。
+`versions/0.9/tests/` 的语料清单、数量与布局校验由 `.github/workflows/corpus-validate.yml` 中的 CI 命令 `python scripts/validate_corpus.py versions/0.9/tests --require-unrepresentable --require-boundary --require-manifest` 执行。
 
 ## 从 0.8.1 迁移
 
@@ -29,7 +29,7 @@ manifest 规范性引用的解析方式：[tests/manifest.json](tests/manifest.j
 
 源解析错误携带从 1 开始的行号及原始输入中的半开字节区间。该要求继承自 0.8.1 语言规范，并非 0.9 新增：源解析错误必须携带从 1 开始的行号和半开字节区间的一般要求见 [0.8.1 规范](../0.8/spec.md#6-errors) 的「6. Errors」一节；`InvalidUtf8` 的原始字节行坐标要求（语法解析之前检查、坐标基于原始字节）见同一 [规范](../0.8/spec.md#615-invalid-utf-8) 的「6.15 Invalid UTF-8」一节。
 
-上述坐标规则适用于每一条诊断面；英文规范性文档中「Rust 参考实现与 C ABI 测试面」一节（[Rust reference implementation and C ABI test surfaces](README.md#rust-reference-implementation-and-c-abi-test-surfaces-contract-not-a-cross-language-api-requirement)）描述的 Rust 访问器/envelope 契约必须与之相符。这是**本未发布 0.9 草案的参考实现草稿性声明，并非经 CI 验证的事实**；Rust 章节本身带有同样的限定。
+上述坐标规则适用于每一条诊断面；英文规范性文档中「Rust 参考实现与 C ABI 测试面」一节（[Rust reference implementation and C ABI test surfaces](README.md#rust-reference-implementation-and-c-abi-test-surfaces-contract-not-a-cross-language-api-requirement)）描述的 Rust 访问器/envelope 契约必须与之相符。
 
 0.9 新增或收紧的内容：
 
@@ -50,7 +50,7 @@ manifest 规范性引用的解析方式：[tests/manifest.json](tests/manifest.j
 | `strict-lossy` | 13 | 13 |
 | **合计** | **340** | **427** |
 
-增量为 `invalid/diagnostics09/` 下的 75 个新增 `invalid` 诊断用例和 `valid/regressions09/` 下的 12 个 `valid` 回归用例。427 个用例的总数由 [tests/manifest.json](tests/manifest.json) 声明，本草案中未做本地验证。上述原始字节坐标义务（偏移基于原始输入字节，换行符不作规范化）适用于每一处诊断位置。现有 0.8 用例原样保留；本文不逐一列举用例。
+增量为 `invalid/diagnostics09/` 下的 75 个新增 `invalid` 诊断用例和 `valid/regressions09/` 下的 12 个 `valid` 回归用例。427 个用例的总数由 [tests/manifest.json](tests/manifest.json) 声明。上述原始字节坐标义务（偏移基于原始输入字节，换行符不作规范化）适用于每一处诊断位置。现有 0.8 用例原样保留；本文不逐一列举用例。
 
 ## 用例格式
 
@@ -81,7 +81,7 @@ Runner 义务（与上述语言层面的诊断义务相互区分）：
 
 ## Rust 参考实现与 C ABI 测试面（契约，而非跨语言 API 要求）
 
-以下义务仅约束 Rust 参考实现及其 native C ABI。它们**不是对其他语言实现的 API 要求**，其他实现可提供不同的 API。这些是未发布的 0.9 草案中的草稿性声明，不作为经 CI 验证的事实；下文出现的各测试面名称均不是 Ktav 语言本身的 API 名称或要求。
+以下义务仅约束 Rust 参考实现及其 native C ABI。它们**不是对其他语言实现的 API 要求**，其他实现可提供不同的 API。下文出现的各测试面名称均不是 Ktav 语言本身的 API 名称或要求。
 
 Rust 参考实现必须按如下方式用其测试面覆盖语料：owned parser、strict parser、thin event parser 与 formatter 检查有效 UTF-8 用例；文件入口（`from_file`）检查无效字节输入。manifest 记录全部新增用例，并将无效 UTF-8 标记为 `raw_bytes`。
 
@@ -95,7 +95,7 @@ Rust 参考实现中的直接错误访问器与公开 envelope 转换必须一�
 
 ## 发布状态
 
-0.9 为草案，尚未发布。`versions.ktav` 仍以 0.8.1 为稳定版和最新版。本目录不产生发布元数据或生成的 spec 输出。
+0.9.0 已于 2026-12-22 发布。`versions.ktav` 将其列为稳定版和最新版。本目录不生成 spec 输出：语言文档为 [0.8.1](../0.8/spec.zh.md)。
 
 ## 补充 API 回归用例
 

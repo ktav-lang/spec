@@ -21,6 +21,14 @@ See the repository [`README.md`](README.md) for current `stable` and
 `latest` pointers, or [`versions.ktav`](versions.ktav) for the
 machine-readable index.
 
+## [0.9.0] — 2026-12-22
+
+Diagnostic addendum, [`versions/0.9/README.md`](versions/0.9/README.md). The language is the unchanged 0.8.1 specification: no grammar, value-inference or canonical-output rules are added.
+
+- Source locations: offsets refer to raw input bytes, without normalizing BOM or line endings. `UnclosedCompound` anchors the innermost unclosed opener and spans to EOF. For `InvalidUtf8`, the start of the span MUST be the first invalid sequence.
+- Corpus: 427 fixtures, up from 340 — 75 new `invalid` diagnostic fixtures and 12 new `valid` regression fixtures. Invalid fixtures may carry an `expected_location` oracle, which runners must check.
+- Supplemental API regression vectors under [`versions/0.9/regressions/`](versions/0.9/regressions/). They are not a sixth conformance category.
+
 ## [0.8.1] — 2026-10-21
 
 Editorial errata and regression coverage. No new value-inference or canonical-output rules are introduced.
