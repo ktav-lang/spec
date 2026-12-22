@@ -1,8 +1,8 @@
-# Ktav 0.9 — draft diagnostic specification addendum
+# Ktav 0.9 — diagnostic specification addendum
 
-This document — `versions/0.9/README.md` — is the normative, unpublished diagnostic addendum for version 0.9, incorporated by reference into the draft contract below. This directory prepares version 0.9.0; it is **not a published release**. The stable and latest published version remains 0.8.1, with no release date for 0.9. Version 0.8 sources, fixtures and metadata remain unchanged.
+This document — `versions/0.9/README.md` — is the normative diagnostic addendum for version 0.9.0, **released 2026-12-22** as the stable and latest version. Version 0.8 sources, fixtures and metadata remain unchanged.
 
-**Draft contract.** The normative draft contract for 0.9 is the unchanged published [0.8.1 specification](../0.8/spec.md) — with 0.8.1 syntax, semantics, value-inference and canonical output all unchanged — combined with this draft diagnostic addendum (this document) by reference. The [conformance corpus inventory](tests/manifest.json) declares 427 fixtures; that count is manifest-declared and is not locally verified in this draft. 0.9 remains unpublished and draft, with no release date.
+**Contract.** The normative contract for 0.9 is the unchanged published [0.8.1 specification](../0.8/spec.md) — with 0.8.1 syntax, semantics, value-inference and canonical output all unchanged — combined with this diagnostic addendum (this document) by reference. This directory therefore has no separate `spec.md`. The [conformance corpus inventory](tests/manifest.json) declares 427 fixtures.
 
 ## Corpus resolution for 0.9 conformance claims
 
@@ -10,7 +10,7 @@ For a Ktav 0.9 conformance claim, the requirements of published 0.8.1 sections 8
 
 Resolution of the manifest's normative reference: the `spec.md Sec 8.5` reference in [tests/manifest.json](tests/manifest.json) is read as the published 0.8.1 specification's §8.5 at [`../0.8/spec.md#85-conformance-runner-contract`](../0.8/spec.md#85-conformance-runner-contract), supplemented for 0.9 by the runner requirements of this addendum stated at its local [Fixture schema](#fixture-schema) section. This reading does not alter the published 0.8.1 specification or its §8.5 in any way.
 
-The corpus inventory, count and layout validation of `versions/0.9/tests/` is intended to be performed by the CI command `python scripts/validate_corpus.py versions/0.9/tests --require-unrepresentable --require-boundary --require-manifest` in `.github/workflows/corpus-validate.yml`. This draft does not claim that any such run has occurred.
+The corpus inventory, count and layout validation of `versions/0.9/tests/` is performed by the CI command `python scripts/validate_corpus.py versions/0.9/tests --require-unrepresentable --require-boundary --require-manifest` in `.github/workflows/corpus-validate.yml`.
 
 ## Migration from 0.8.1
 
@@ -25,7 +25,7 @@ What 0.9 changes is the precision of diagnostic obligations and the test corpus 
 
 Source parse errors carry a 1-based line and a half-open byte span in the original input. This requirement is inherited from the 0.8.1 language spec and is not new in 0.9: the general requirement that source-content parse errors carry a 1-based source line number and a half-open byte-offset span is stated in [section 6, "Errors",](../0.8/spec.md#6-errors) of the 0.8.1 specification, and the raw-UTF-8 line-coordinate requirement for `InvalidUtf8` (validation before grammar processing, coordinates over raw bytes) is stated in [section 6.15, "Invalid UTF-8",](../0.8/spec.md#615-invalid-utf-8) of the same specification.
 
-The source-coordinate rules above apply to every diagnostic surface, and the draft Rust accessor/envelope contract described in ["Rust reference implementation and C ABI test surfaces"](#rust-reference-implementation-and-c-abi-test-surfaces-contract-not-a-cross-language-api-requirement) below MUST agree with them. That agreement is a **draft reference-implementation claim of this unpublished 0.9 draft, not a CI-verified fact**; the Rust section itself carries the same caveat.
+The source-coordinate rules above apply to every diagnostic surface, and the Rust accessor/envelope contract described in ["Rust reference implementation and C ABI test surfaces"](#rust-reference-implementation-and-c-abi-test-surfaces-contract-not-a-cross-language-api-requirement) below MUST agree with them.
 
 New or tightened in 0.9:
 
@@ -46,7 +46,7 @@ The 0.9 manifest covers **427 fixtures** in total, broken down as:
 | `strict-lossy` | 13 | 13 |
 | **Total** | **340** | **427** |
 
-The delta is 75 new `invalid` diagnostic fixtures under `invalid/diagnostics09/` and 12 `valid` regression fixtures under `valid/regressions09/`. The 427-fixture total is declared by [tests/manifest.json](tests/manifest.json) and is not locally verified in this draft. The raw-byte coordinate obligations above (offsets over raw input bytes, terminators never normalized) apply to every diagnostic location. Existing 0.8 fixtures are preserved unchanged; fixtures are not enumerated here.
+The delta is 75 new `invalid` diagnostic fixtures under `invalid/diagnostics09/` and 12 `valid` regression fixtures under `valid/regressions09/`. The 427-fixture total is declared by [tests/manifest.json](tests/manifest.json). The raw-byte coordinate obligations above (offsets over raw input bytes, terminators never normalized) apply to every diagnostic location. Existing 0.8 fixtures are preserved unchanged; fixtures are not enumerated here.
 
 ## Fixture schema
 
@@ -77,7 +77,7 @@ New in 0.9 — location-oracle requirements; these extend the inherited manifest
 
 ## Rust reference implementation and C ABI test surfaces (contract, not a cross-language API requirement)
 
-These obligations bind the Rust reference implementation and its native C ABI only. They are **not API requirements for implementations in other languages**, which may offer different APIs. These are draft claims in this unpublished 0.9 draft and are not asserted as verified by CI; none of the surface names below is an API name or requirement of the Ktav language itself.
+These obligations bind the Rust reference implementation and its native C ABI only. They are **not API requirements for implementations in other languages**, which may offer different APIs. None of the surface names below is an API name or requirement of the Ktav language itself.
 
 The Rust reference implementation MUST exercise its test surfaces over the corpus as follows: the owned parser, the strict parser, the thin event parser and the formatter cover valid-UTF-8 fixtures; the file-oriented entry point (`from_file`) covers malformed byte inputs. The manifest counts every new fixture and flags malformed UTF-8 inputs as `raw_bytes`.
 
@@ -91,7 +91,7 @@ The language-level coordinate contract above is normative. The human-readable me
 
 ## Publication status
 
-Version 0.9 is draft and not published. `versions.ktav` continues to list 0.8.1 as the stable and latest version. No release metadata or generated spec outputs are produced in this directory.
+Version 0.9.0 was released on 2026-12-22. `versions.ktav` lists it as the stable and latest version. No generated spec outputs are produced in this directory: the language document is [0.8.1](../0.8/spec.md).
 
 ## Supplemental API regressions
 

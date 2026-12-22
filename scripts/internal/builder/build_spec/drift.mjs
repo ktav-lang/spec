@@ -46,6 +46,9 @@ function rx(template) {
 // commit. All disagreements are collected and reported together.
 const HANDWRITTEN_FILES = ['versions.ktav'];
 
+// The stable version is an addendum to the release.js language document.
+const STABLE = { version: '0.9.0', released: '2026-12-22', path: 'versions/0.9' };
+
 // The current version's CHANGELOG heading. Anchored to the exact date
 // on purpose: the failure this catches is a release shipping with its
 // entry still headed "unreleased" while release.js already carries the
@@ -54,30 +57,33 @@ const HANDWRITTEN_FILES = ['versions.ktav'];
 // Enforcing the heading means the date in release.js and the date in
 // the changelog can only move together.
 const HANDWRITTEN_CHANGELOG_ANCHORS = {
-  'CHANGELOG.md': [rx('^## [{V}] — {D}')],
-  'CHANGELOG.ru.md': [rx('^## [{V}] — {D}')],
+  'CHANGELOG.md': [rx('^## [{V}] — {D}'), rx(`^## [${STABLE.version}] — ${STABLE.released}`)],
+  'CHANGELOG.ru.md': [rx('^## [{V}] — {D}'), rx(`^## [${STABLE.version}] — ${STABLE.released}`)],
   // Chinese uses the full-width dash, matching the rest of that file.
-  'CHANGELOG.zh.md': [rx('^## [{V}] —— {D}')],
+  'CHANGELOG.zh.md': [rx('^## [{V}] —— {D}'), rx(`^## [${STABLE.version}] —— ${STABLE.released}`)],
 };
 
 const HANDWRITTEN_README_ANCHORS = {
   'README.md': [
-    rx('^> Ktav {V}, the current stable specification.'),
+    rx(`^> Ktav ${STABLE.version}, the current stable specification.`),
     rx('Appendix E of the {V} specification](versions/0.8/spec.md)'),
-    rx('^- **Current stable:** [Ktav {V}](versions/0.8/spec.md) — released {D};'),
-    rx('The {V} corpus'),
+    rx(`^- **Current stable:** [Ktav ${STABLE.version}](versions/0.9/README.md) — released ${STABLE.released};`),
+    rx('^- **Language document:** [Ktav {V}](versions/0.8/spec.md) — released {D};'),
+    rx(`The ${STABLE.version} corpus`),
   ],
   'README.ru.md': [
-    rx('^> следуют Ktav {V} — текущей стабильной спецификации.'),
+    rx(`^> следуют Ktav ${STABLE.version} — текущей стабильной спецификации.`),
     rx('Приложении E спецификации {V}](versions/0.8/spec.ru.md)'),
-    rx('^- **Текущая стабильная:** [Ktav {V}](versions/0.8/spec.ru.md) — выпущена {D};'),
-    rx('В корпусе {V}'),
+    rx(`^- **Текущая стабильная:** [Ktav ${STABLE.version}](versions/0.9/README.ru.md) — выпущена ${STABLE.released};`),
+    rx('^- **Документ языка:** [Ktav {V}](versions/0.8/spec.ru.md) — выпущена {D};'),
+    rx(`В корпусе ${STABLE.version}`),
   ],
   'README.zh.md': [
-    rx('^> {V}。'),
+    rx(`^> ${STABLE.version}。`),
     rx('{V} 规范附录 E](versions/0.8/spec.zh.md)'),
-    rx('^- **当前稳定版本：** [Ktav {V}](versions/0.8/spec.zh.md) — 发布于 {D};'),
-    rx('{V} 语料库'),
+    rx(`^- **当前稳定版本：** [Ktav ${STABLE.version}](versions/0.9/README.zh.md) — 发布于 ${STABLE.released};`),
+    rx('^- **语言文档：** [Ktav {V}](versions/0.8/spec.zh.md) — 发布于 {D};'),
+    rx(`${STABLE.version} 语料库`),
   ],
 };
 
@@ -148,32 +154,29 @@ const RELEASE_PATH = 'versions/0.8';
 
 function checkVersionsKtav(text, release, disagreements) {
   const { blocks, allEntries } = parseVersionsKtav(text, disagreements);
+  const expect = (label, actual, expected) => {
+    if (actual !== expected) {
+      disagreements.push(`versions.ktav: ${label} is ${JSON.stringify(actual)}, expected ${JSON.stringify(expected)}`);
+    }
+  };
   for (const name of ['stable', 'latest']) {
     const block = blocks.get(name);
     if (block === undefined) {
       disagreements.push(`versions.ktav: block "${name}" is missing`);
       continue;
     }
-    if (block.path !== RELEASE_PATH) {
-      disagreements.push(`versions.ktav: ${name}.path is ${JSON.stringify(block.path)}, expected ${JSON.stringify(RELEASE_PATH)} (release.js)`);
-    }
-    if (block.version !== release.version) {
-      disagreements.push(`versions.ktav: ${name}.version is ${JSON.stringify(block.version)}, expected ${JSON.stringify(release.version)} (release.js)`);
-    }
-    if (name === 'stable' && block.released !== release.released) {
-      disagreements.push(`versions.ktav: stable.released is ${JSON.stringify(block.released)}, expected ${JSON.stringify(release.released)} (release.js)`);
-    }
+    expect(`${name}.path`, block.path, STABLE.path);
+    expect(`${name}.version`, block.version, STABLE.version);
+    if (name === 'stable') expect('stable.released', block.released, STABLE.released);
   }
-  const current = allEntries.filter((e) => e.path === RELEASE_PATH);
-  if (current.length === 0) {
-    disagreements.push(`versions.ktav: the "all" list has no entry with path ${JSON.stringify(RELEASE_PATH)}`);
-  }
-  for (const e of current) {
-    if (e.version !== release.version) {
-      disagreements.push(`versions.ktav: "all" entry with path ${JSON.stringify(RELEASE_PATH)} has version ${JSON.stringify(e.version)}, expected ${JSON.stringify(release.version)} (release.js)`);
+  for (const known of [{ path: RELEASE_PATH, ...release }, STABLE]) {
+    const current = allEntries.filter((e) => e.path === known.path);
+    if (current.length === 0) {
+      disagreements.push(`versions.ktav: the "all" list has no entry with path ${JSON.stringify(known.path)}`);
     }
-    if (e.released !== undefined && e.released !== release.released) {
-      disagreements.push(`versions.ktav: "all" entry with path ${JSON.stringify(RELEASE_PATH)} has released ${JSON.stringify(e.released)}, expected ${JSON.stringify(release.released)} (release.js)`);
+    for (const e of current) {
+      expect(`"all" entry ${known.path} version`, e.version, known.version);
+      if (e.released !== undefined) expect(`"all" entry ${known.path} released`, e.released, known.released);
     }
   }
   // Entries anchored to other paths are historical and are ignored entirely.
@@ -320,4 +323,4 @@ export async function checkHandwrittenVersionReferences(root, release, rootDocs)
   }
 }
 
-export { APPENDIX_TITLE, APPENDIX_UNIT_RE, HANDWRITTEN_CHANGELOG_ANCHORS, HANDWRITTEN_FILES, HANDWRITTEN_KEY_RE, HANDWRITTEN_README_ANCHORS, RELEASE_PATH, checkAppendixHeading, checkVersionsKtav, parseVersionsKtav, rx };
+export { APPENDIX_TITLE, APPENDIX_UNIT_RE, HANDWRITTEN_CHANGELOG_ANCHORS, HANDWRITTEN_FILES, HANDWRITTEN_KEY_RE, HANDWRITTEN_README_ANCHORS, RELEASE_PATH, STABLE, checkAppendixHeading, checkVersionsKtav, parseVersionsKtav, rx };

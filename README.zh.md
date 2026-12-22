@@ -7,7 +7,7 @@
 **Languages:** [English](README.md) · [Русский](README.ru.md) · **简体中文**
 
 > **版本范围:** 本 README 的功能概览与示例遵循当前稳定规范 Ktav
-> 0.8.1。仍以 0.7.1 为目标的实现请阅读
+> 0.9.0。其语言规则与 0.8.1 相同，未作更改。仍以 0.7.1 为目标的实现请阅读
 > [`versions/0.7/spec.zh.md`](versions/0.7/spec.zh.md)——它仍保留在
 > 工作树中;两者之间的差异范围见
 > [0.8.1 规范附录 E](versions/0.8/spec.zh.md)。
@@ -354,8 +354,9 @@ timeout: null
 
 ## 完整规范
 
-- **当前稳定版本：** [Ktav 0.8.1](versions/0.8/spec.zh.md) — 发布于 2026-10-21;本 README 的功能概览遵循该版本。
-- **上一个稳定版本：** [Ktav 0.7.1](versions/0.7/spec.zh.md) — 发布于
+- **当前稳定版本：** [Ktav 0.9.0](versions/0.9/README.zh.md) — 发布于 2026-12-22;在保持不变的 0.8.1 语言之上加强诊断规则并扩充语料库。
+- **语言文档：** [Ktav 0.8.1](versions/0.8/spec.zh.md) — 发布于 2026-10-21;本 README 的功能概览遵循该版本。
+- **上一个语言版本：** [Ktav 0.7.1](versions/0.7/spec.zh.md) — 发布于
   2026-09-16。
 - **已发布/稳定版本的机器可读索引：** [`versions.ktav`](versions.ktav)。
 - **跨版本的历史记录：** [`CHANGELOG.zh.md`](CHANGELOG.zh.md)。
@@ -363,7 +364,7 @@ timeout: null
 ## 一致性测试套件
 
 每个版本都附带一份与语言无关的测试套件，位于
-[`versions/<v>/tests/`](versions/0.8/tests/)。0.8.1 语料库有五个
+[`versions/<v>/tests/`](versions/0.9/tests/)。0.9.0 语料库有五个
 fixture 类别(`valid/`、`invalid/`、`unrepresentable/`、
 `parseable-unrepresentable/` 和 `strict-lossy/`)外加一个顶层元数据
 文件。更早的语料库类别更少——0.7.1 套件只有前四个;位于 `v0.6.4`
@@ -529,13 +530,13 @@ PHP 和 C# 通过预构建的 `ktav_cabi`(C-ABI 包装)使用它,其函数接口
 函数的签名保持不变。Python 附带专用的 PyO3 原生扩展而非 C ABI;
 JS 则为不同运行时提供多种构件——浏览器用 WASM、Node 用 N-API,
 另有 C ABI 路径——而非单一的绑定形态。它们解析的都是底层 Rust
-核心所支持的格式版本(当前为稳定版 0.8.0);
+核心所支持的格式版本(当前为稳定版 0.9.0);
 下面与语言无关的
 `tests/` 套件每次发布时都会针对所有实现运行。
 
 打算写新实现?请先读目标版本的 `spec.md`
 ([`spec.zh.md`](versions/0.8/spec.zh.md) 的第 8 节 Compliance),
-再让 [`tests/`](versions/0.8/tests/) 套件跑过你的解析器。
+再让 [`tests/`](versions/0.9/tests/) 套件跑过你的解析器。
 
 ## 贡献
 

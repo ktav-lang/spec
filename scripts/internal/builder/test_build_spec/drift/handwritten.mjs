@@ -31,6 +31,8 @@ test('checkHandwrittenVersionReferences rejects unparseable versions.ktav', (t) 
 
 test('checkHandwrittenVersionReferences rejects a CHANGELOG still reading unreleased', (t) => references.checkHandwrittenVersionReferencesRejectsAChangelogStillReadingUnreleased(t));
 
+test('checkHandwrittenVersionReferences rejects an undated stable addendum', (t) => references.checkHandwrittenVersionReferencesRejectsAnUndatedStableAddendum(t));
+
 test('checkHandwrittenVersionReferences rejects an Appendix A heading still reading unreleased', (t) => references.checkHandwrittenVersionReferencesRejectsAnAppendixAHeadingStillReadingUnreleased(t));
 
 test('checkHandwrittenVersionReferences rejects an Appendix A number that disagrees', (t) => references.checkHandwrittenVersionReferencesRejectsAnAppendixANumberThatDisagrees(t));
